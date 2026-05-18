@@ -1,0 +1,130 @@
+<view class="container">
+  <view class="header">
+    <view class="user-info">
+      <view class="avatar">{{userInfo.nickName ? userInfo.nickName[0] : userInfo.userName[0]}}</view>
+      <view class="user-detail">
+        <text class="name">{{userInfo.nickName || userInfo.userName}}</text>
+        <text class="dept">{{userInfo.deptName || '外访部'}}</text>
+      </view>
+    </view>
+    <view class="date-info">
+      <text class="date">{{currentDate}}</text>
+      <text class="week">{{currentWeek}}</text>
+    </view>
+  </view>
+  
+  <view class="weather-card">
+    <view class="weather-main">
+      <view class="weather-icon">{{weather.emoji || '🌤️'}}</view>
+      <view class="weather-info">
+        <text class="temperature">{{weather.temperature}}°C</text>
+        <text class="weather-text">{{weather.text}}</text>
+      </view>
+    </view>
+    <view class="weather-detail">
+      <view class="detail-item">
+        <text class="label">体感温度</text>
+        <text class="value">{{weather.feelsLike}}°C</text>
+      </view>
+      <view class="detail-item">
+        <text class="label">湿度</text>
+        <text class="value">{{weather.humidity}}%</text>
+      </view>
+      <view class="detail-item">
+        <text class="label">风力</text>
+        <text class="value">{{weather.wind}}</text>
+      </view>
+    </view>
+    <view class="weather-tips" wx:if="{{weather.tips}}">
+      <text class="iconfont icon-warning"></text>
+      <text>{{weather.tips}}</text>
+    </view>
+  </view>
+  
+  <view class="clock-section">
+    <view class="clock-status {{clockInfo.todayClocked ? 'clocked' : ''}}">
+      <view class="status-icon">
+        <text class="iconfont {{clockInfo.todayClocked ? 'icon-success' : 'icon-time'}}"></text>
+      </view>
+      <text class="status-text">{{clockInfo.todayClocked ? '今日已打卡' : '今日未打卡'}}</text>
+    </view>
+    
+    <view class="clock-info" wx:if="{{clockInfo.todayClocked}}">
+      <view class="info-item">
+        <text class="label">上班打卡</text>
+        <text class="value {{clockInfo.onTime ? '' : 'late'}}">{{clockInfo.clockInTime || '--:--'}}</text>
+        <text class="tag {{clockInfo.onTime ? 'normal' : 'late'}}">{{clockInfo.onTime ? '正常' : '迟到'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">下班打卡</text>
+        <text class="value">{{clockInfo.clockOutTime || '--:--'}}</text>
+        <text class="tag" wx:if="{{clockInfo.clockOutTime}}">{{clockInfo.earlyLeave ? '早退' : '正常'}}</text>
+      </view>
+    </view>
+    
+    <view class="clock-btn-wrapper">
+      <button class="clock-btn {{clockInfo.todayClocked && clockInfo.clockOutTime ? 'disabled' : ''}}" bindtap="handleClock">
+        <text class="iconfont icon-location"></text>
+        <text>{{clockBtnText}}</text>
+      </button>
+    </view>
+    
+    <view class="location-info">
+      <text class="iconfont icon-location"></text>
+      <text class="address">{{location.address || '正在获取位置...'}}</text>
+      <text class="refresh" bindtap="refreshLocation">刷新</text>
+    </view>
+  </view>
+  
+  <view class="quick-actions">
+    <view class="action-item" bindtap="goToRoute">
+      <view class="action-icon route">
+        <text class="iconfont icon-route"></text>
+      </view>
+      <text class="action-name">选择路线</text>
+      <text class="action-count">{{routeCount}}条待访</text>
+    </view>
+    <view class="action-item" bindtap="goToCustomer">
+      <view class="action-icon customer">
+        <text class="iconfont icon-user"></text>
+      </view>
+      <text class="action-name">客户列表</text>
+      <text class="action-count">{{customerCount}}位客户</text>
+    </view>
+    <view class="action-item" bindtap="goToDelay">
+      <view class="action-icon delay">
+        <text class="iconfont icon-time"></text>
+      </view>
+      <text class="action-name">排程延迟</text>
+      <text class="action-count">{{delayCount}}条</text>
+    </view>
+    <view class="action-item" bindtap="goToReturn">
+      <view class="action-icon return">
+        <text class="iconfont icon-return"></text>
+      </view>
+      <text class="action-name">退单处理</text>
+      <text class="action-count">{{returnCount}}条</text>
+    </view>
+  </view>
+  
+  <view class="today-task">
+    <view class="section-header">
+      <text class="section-title">今日任务</text>
+      <text class="more" bindtap="goToCustomer">查看全部</text>
+    </view>
+    <view class="task-list" wx:if="{{taskList.length > 0}}">
+      <view class="task-item" wx:for="{{taskList}}" wx:key="id" bindtap="goToCustomerDetail" data-id="{{item.id}}">
+        <view class="task-info">
+          <text class="customer-name">{{item.customerName}}</text>
+          <text class="address">{{item.address}}</text>
+        </view>
+        <view class="task-status">
+          <text class="status {{item.statusClass}}">{{item.statusText}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <text>暂无今日任务</text>
+    </view>
+  </view>
+</view>

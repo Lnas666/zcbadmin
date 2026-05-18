@@ -1,0 +1,66 @@
+<view class="container">
+  <view class="header">
+    <text class="title">业绩统计</text>
+    <view class="date-picker" bindtap="showDatePicker">
+      <text>{{dateRange}}</text>
+      <text class="iconfont icon-calendar"></text>
+    </view>
+  </view>
+  
+  <view class="overview-card">
+    <view class="overview-title">本月回款</view>
+    <view class="overview-amount">¥{{monthAmount}}</view>
+    <view class="overview-compare">
+      <text class="{{compareClass}}">{{compareText}}</text>
+      <text>较上月</text>
+    </view>
+  </view>
+  
+  <view class="stats-grid">
+    <view class="stat-card">
+      <text class="stat-value">{{stats.caseCount}}</text>
+      <text class="stat-label">在办案件</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.followCount}}</text>
+      <text class="stat-label">跟进次数</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.repaymentCount}}</text>
+      <text class="stat-label">回款笔数</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.visitCount}}</text>
+      <text class="stat-label">外访次数</text>
+    </view>
+  </view>
+  
+  <view class="chart-section">
+    <view class="section-title">回款趋势</view>
+    <view class="chart-tabs">
+      <text class="tab {{chartType === 'week' ? 'active' : ''}}" bindtap="changeChartType" data-type="week">近7天</text>
+      <text class="tab {{chartType === 'month' ? 'active' : ''}}" bindtap="changeChartType" data-type="month">近30天</text>
+    </view>
+    <view class="chart-container">
+      <ec-canvas id="chart" canvas-id="chart" ec="{{ ec }}"></ec-canvas>
+    </view>
+  </view>
+  
+  <view class="ranking-section">
+    <view class="section-header">
+      <text class="section-title">回款排行</text>
+      <text class="more" bindtap="goToRanking">查看全部</text>
+    </view>
+    <view class="ranking-list">
+      <view class="ranking-item" wx:for="{{rankingList}}" wx:key="userId">
+        <view class="ranking-index {{index < 3 ? 'top' : ''}}">{{index + 1}}</view>
+        <view class="avatar">{{item.userName[0]}}</view>
+        <view class="ranking-info">
+          <text class="name">{{item.userName}}</text>
+          <text class="count">{{item.value}}笔</text>
+        </view>
+        <text class="amount">¥{{item.amount}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="list">
+    <view class="item" wx:for="{{list}}" wx:key="id">
+      <view class="item-header">
+        <text class="amount">¥{{item.amount}}</text>
+        <text class="status status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+      <view class="item-body">
+        <view class="row">
+          <text class="label">还款方式</text>
+          <text class="value">{{item.payType}}</text>
+        </view>
+        <view class="row">
+          <text class="label">还款时间</text>
+          <text class="value">{{item.payTime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{list.length === 0}}">
+    <text>暂无还款记录</text>
+  </view>
+</view>

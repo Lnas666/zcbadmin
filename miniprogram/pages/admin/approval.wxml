@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 0 ? 'active' : ''}}" bindtap="changeTab" data-tab="0">待审批</view>
+    <view class="tab-item {{currentTab === 1 ? 'active' : ''}}" bindtap="changeTab" data-tab="1">已审批</view>
+  </view>
+  <view class="list">
+    <view class="item" wx:for="{{list}}" wx:key="id">
+      <view class="item-header">
+        <text class="type">{{item.type}}</text>
+        <text class="time">{{item.createdAt}}</text>
+      </view>
+      <view class="item-body">
+        <text class="content">{{item.content}}</text>
+      </view>
+      <view class="item-footer" wx:if="{{currentTab === 0}}">
+        <button class="btn-reject" bindtap="reject" data-id="{{item.id}}">拒绝</button>
+        <button class="btn-approve" bindtap="approve" data-id="{{item.id}}">通过</button>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{list.length === 0}}">
+    <text>暂无审批记录</text>
+  </view>
+</view>

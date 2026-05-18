@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="clock-card">
+    <view class="time">{{currentTime}}</view>
+    <view class="date">{{currentDate}}</view>
+    <button class="clock-btn {{hasClocked ? 'disabled' : ''}}" bindtap="handleClock">
+      <text class="iconfont icon-location"></text>
+      <text>{{hasClocked ? '已打卡' : '打卡'}}</text>
+    </button>
+  </view>
+  <view class="location-info">
+    <text class="iconfont icon-location"></text>
+    <text>{{location.address || '正在获取位置...'}}</text>
+  </view>
+</view>

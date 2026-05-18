@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="list">
+    <view class="item" wx:for="{{list}}" wx:key="id">
+      <view class="item-header">
+        <text class="type">{{item.followType}}</text>
+        <text class="time">{{item.createdAt}}</text>
+      </view>
+      <view class="item-body">
+        <text class="result">跟进结果：{{item.followResult}}</text>
+        <text class="content">{{item.content}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{list.length === 0}}">
+    <text>暂无跟进记录</text>
+  </view>
+</view>

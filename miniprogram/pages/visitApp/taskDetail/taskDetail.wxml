@@ -1,0 +1,128 @@
+<view class="container">
+  <view class="task-header" wx:if="{{task}}">
+    <view class="status-bar">
+      <text class="status status-{{task.status}}">{{task.status == 0 ? '待接收' : task.status == 1 ? '已接收' : task.status == 2 ? '进行中' : '已完成'}}</text>
+      <text class="priority priority-{{task.priority}}">{{task.priority == 3 ? '高优先级' : task.priority == 2 ? '中优先级' : '普通'}}</text>
+    </view>
+    <view class="task-no">{{task.taskNo}}</view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab-item {{activeTab === 'info' ? 'active' : ''}}" data-tab="info" bindtap="switchTab">
+      <text>基本信息</text>
+    </view>
+    <view class="tab-item {{activeTab === 'evidence' ? 'active' : ''}}" data-tab="evidence" bindtap="switchTab">
+      <text>证据({{evidences.length}})</text>
+    </view>
+    <view class="tab-item {{activeTab === 'record' ? 'active' : ''}}" data-tab="record" bindtap="switchTab">
+      <text>记录({{records.length}})</text>
+    </view>
+    <view class="tab-item {{activeTab === 'track' ? 'active' : ''}}" data-tab="track" bindtap="switchTab">
+      <text>轨迹</text>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="info-panel" wx:if="{{activeTab === 'info' && task}}">
+      <view class="info-section">
+        <view class="section-title">债务人信息</view>
+        <view class="info-row">
+          <text class="label">姓名</text>
+          <text class="value">{{task.debtorName}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">电话</text>
+          <text class="value link" bindtap="makeCall">{{task.debtorPhone}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">地址</text>
+          <text class="value" bindtap="openMap">{{task.fullAddress || task.address || '暂无'}}</text>
+        </view>
+      </view>
+
+      <view class="info-section">
+        <view class="section-title">任务信息</view>
+        <view class="info-row">
+          <text class="label">计划日期</text>
+          <text class="value">{{task.planDate || '未安排'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">任务类型</text>
+          <text class="value">{{task.taskType == 'urgent' ? '紧急' : '普通'}}</text>
+        </view>
+        <view class="info-row" wx:if="{{task.taskContent}}">
+          <text class="label">任务内容</text>
+          <text class="value">{{task.taskContent}}</text>
+        </view>
+        <view class="info-row" wx:if="{{task.remark}}">
+          <text class="label">备注</text>
+          <text class="value">{{task.remark}}</text>
+        </view>
+      </view>
+
+      <view class="action-buttons">
+        <button class="btn btn-call" bindtap="makeCall">📞 拨打电话</button>
+        <button class="btn btn-map" bindtap="openMap">🗺️ 导航</button>
+      </view>
+
+      <view class="status-actions">
+        <button class="btn btn-primary" wx:if="{{task.status == 0}}" bindtap="acceptTask">接收任务</button>
+        <button class="btn btn-primary" wx:if="{{task.status == 1}}" bindtap="startTask">开始任务</button>
+        <block wx:if="{{task.status == 2}}">
+          <button class="btn btn-success" bindtap="completeTask">完成任务</button>
+          <button class="btn btn-warning" bindtap="chooseEvidence">📷 采集证据</button>
+          <button class="btn btn-info" bindtap="startRecord">📝 录入记录</button>
+        </block>
+      </view>
+    </view>
+
+    <view class="evidence-panel" wx:if="{{activeTab === 'evidence'}}">
+      <view class="evidence-grid" wx:if="{{evidences.length > 0}}">
+        <view class="evidence-item" wx:for="{{evidences}}" wx:key="id" bindtap="previewEvidence" data-url="{{item.filePath}}" data-type="{{item.evidenceType}}">
+          <image wx:if="{{item.evidenceType === 'photo'}}" src="{{item.filePath}}" mode="aspectFill"></image>
+          <view wx:if="{{item.evidenceType === 'video'}}" class="video-thumb">
+            <text>🎬</text>
+          </view>
+          <view wx:if="{{item.evidenceType === 'audio'}}" class="audio-thumb">
+            <text>🎵</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty" wx:else>
+        <text>暂无证据</text>
+      </view>
+      <button class="btn btn-add" bindtap="chooseEvidence" wx:if="{{task.status == 2}}">+ 添加证据</button>
+    </view>
+
+    <view class="record-panel" wx:if="{{activeTab === 'record'}}">
+      <view class="record-list" wx:if="{{records.length > 0}}">
+        <view class="record-item" wx:for="{{records}}" wx:key="id">
+          <view class="record-header">
+            <text class="record-time">{{item.createdAt}}</text>
+            <text class="record-result">{{item.visitResult}}</text>
+          </view>
+          <view class="record-content">{{item.followContent}}</view>
+          <view class="record-info" wx:if="{{item.promiseAmount > 0}}">
+            <text>承诺还款: ¥{{item.promiseAmount}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty" wx:else>
+        <text>暂无记录</text>
+      </view>
+      <button class="btn btn-add" bindtap="startRecord" wx:if="{{task.status == 2}}">+ 添加记录</button>
+    </view>
+
+    <view class="track-panel" wx:if="{{activeTab === 'track'}}">
+      <view class="track-list" wx:if="{{tracks.length > 0}}">
+        <view class="track-item" wx:for="{{tracks}}" wx:key="id">
+          <view class="track-time">{{item.createdAt}}</view>
+          <view class="track-address">{{item.address || '未知位置'}}</view>
+        </view>
+      </view>
+      <view class="empty" wx:else>
+        <text>暂无轨迹记录</text>
+      </view>
+    </view>
+  </view>
+</view>

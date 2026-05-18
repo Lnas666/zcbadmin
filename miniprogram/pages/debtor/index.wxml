@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="header">
+    <view class="user-info">
+      <view class="avatar">{{userInfo.name ? userInfo.name[0] : '用'}}</view>
+      <view class="info">
+        <text class="name">{{userInfo.name}}</text>
+        <text class="phone">{{userInfo.phone}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="debt-card">
+    <text class="label">待还金额</text>
+    <text class="amount">¥{{totalDebt}}</text>
+    <button class="btn-pay" bindtap="goToPay">立即还款</button>
+  </view>
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goToDebt">
+      <text class="iconfont icon-debt"></text>
+      <text class="name">欠款明细</text>
+      <text class="iconfont icon-arrow-right"></text>
+    </view>
+    <view class="menu-item" bindtap="goToRepayment">
+      <text class="iconfont icon-repayment"></text>
+      <text class="name">还款记录</text>
+      <text class="iconfont icon-arrow-right"></text>
+    </view>
+  </view>
+</view>

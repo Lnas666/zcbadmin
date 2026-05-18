@@ -1,0 +1,283 @@
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.tab-bar {
+  display: flex;
+  background-color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 28rpx 0;
+  font-size: 30rpx;
+  color: #666;
+  position: relative;
+}
+
+.tab-item.active {
+  color: #1890ff;
+  font-weight: bold;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 4rpx;
+  background-color: #1890ff;
+  border-radius: 2rpx;
+}
+
+.month-selector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24rpx;
+  background-color: #fff;
+  margin-bottom: 20rpx;
+}
+
+.month-selector .iconfont {
+  font-size: 32rpx;
+  color: #1890ff;
+  padding: 16rpx;
+}
+
+.month-selector .month {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin: 0 40rpx;
+}
+
+.stats-card {
+  display: flex;
+  background-color: #fff;
+  padding: 30rpx 20rpx;
+  margin: 0 20rpx 20rpx;
+  border-radius: 16rpx;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-item .value {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1890ff;
+  margin-bottom: 8rpx;
+}
+
+.stat-item .label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.record-list {
+  padding: 0 20rpx;
+}
+
+.record-item {
+  display: flex;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.record-date {
+  width: 100rpx;
+  text-align: center;
+  border-right: 1rpx solid #f5f5f5;
+  padding-right: 20rpx;
+  margin-right: 20rpx;
+}
+
+.record-date .day {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.record-date .week {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.record-info {
+  flex: 1;
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.time-row:last-child {
+  margin-bottom: 0;
+}
+
+.time-row .label {
+  font-size: 26rpx;
+  color: #999;
+  width: 100rpx;
+}
+
+.time-row .time {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.time-row .time.late {
+  color: #ff4d4f;
+}
+
+.time-row .time.early {
+  color: #faad14;
+}
+
+.tag {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  margin-left: 12rpx;
+}
+
+.tag.late {
+  background-color: #fff2f0;
+  color: #ff4d4f;
+}
+
+.tag.early {
+  background-color: #fff7e6;
+  color: #faad14;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #fff;
+  margin-bottom: 20rpx;
+}
+
+.date-picker {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.date-picker .iconfont {
+  font-size: 32rpx;
+  color: #1890ff;
+  margin-left: 12rpx;
+}
+
+.clear-btn {
+  font-size: 26rpx;
+  color: #1890ff;
+  margin-left: 20rpx;
+}
+
+.visit-list {
+  padding: 0 20rpx;
+}
+
+.visit-item {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.visit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.customer-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.visit-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.visit-body {
+  border-top: 1rpx solid #f5f5f5;
+  padding-top: 16rpx;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12rpx;
+}
+
+.info-row .iconfont {
+  font-size: 28rpx;
+  color: #999;
+  margin-right: 12rpx;
+  margin-top: 4rpx;
+}
+
+.info-row .address,
+.info-row .result {
+  flex: 1;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.visit-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12rpx;
+}
+
+.tag.result-success {
+  background-color: #f6ffed;
+  color: #52c41a;
+}
+
+.tag.result-fail {
+  background-color: #fff2f0;
+  color: #ff4d4f;
+}
+
+.tag.result-pending {
+  background-color: #e6f7ff;
+  color: #1890ff;
+}
+
+.empty {
+  display: flex;
+  justify-content: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

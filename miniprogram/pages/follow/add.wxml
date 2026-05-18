@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="form-card">
+    <view class="form-item">
+      <text class="label">跟进方式</text>
+      <picker mode="selector" range="{{followTypes}}" range-key="label" bindchange="onTypeChange">
+        <view class="picker-value">{{followType || '请选择'}}<text class="iconfont icon-arrow-right"></text></view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">跟进结果</text>
+      <picker mode="selector" range="{{followResults}}" range-key="label" bindchange="onResultChange">
+        <view class="picker-value">{{followResult || '请选择'}}<text class="iconfont icon-arrow-right"></text></view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">跟进内容</text>
+      <textarea placeholder="请输入跟进内容" value="{{content}}" bindinput="onContentInput" maxlength="500"></textarea>
+    </view>
+    <view class="form-item">
+      <text class="label">下次跟进时间</text>
+      <picker mode="date" value="{{nextTime}}" bindchange="onNextTimeChange">
+        <view class="picker-value">{{nextTime || '请选择'}}<text class="iconfont icon-arrow-right"></text></view>
+      </picker>
+    </view>
+  </view>
+  <view class="submit-bar">
+    <button class="btn-submit" bindtap="submit">提交</button>
+  </view>
+</view>

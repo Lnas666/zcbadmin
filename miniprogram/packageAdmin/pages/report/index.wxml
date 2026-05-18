@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="date-selector">
+    <picker mode="date" fields="month" value="{{selectedMonth}}" bindchange="onMonthChange">
+      <view class="picker-value">
+        <text>{{selectedMonth}}</text>
+        <text class="iconfont icon-arrow-down"></text>
+      </view>
+    </picker>
+  </view>
+  
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="value">{{stats.totalCases}}</text>
+      <text class="label">总案件数</text>
+    </view>
+    <view class="stat-item">
+      <text class="value">{{stats.newCases}}</text>
+      <text class="label">新增案件</text>
+    </view>
+    <view class="stat-item">
+      <text class="value">{{stats.closedCases}}</text>
+      <text class="label">结案数</text>
+    </view>
+  </view>
+  
+  <view class="amount-card">
+    <view class="amount-item">
+      <text class="label">总欠款金额</text>
+      <text class="value">¥{{stats.totalAmount}}</text>
+    </view>
+    <view class="amount-item">
+      <text class="label">回款金额</text>
+      <text class="value success">¥{{stats.paidAmount}}</text>
+    </view>
+    <view class="amount-item">
+      <text class="label">回款率</text>
+      <text class="value primary">{{stats.rate}}%</text>
+    </view>
+  </view>
+  
+  <view class="chart-card">
+    <text class="title">回款趋势</text>
+    <view class="chart-placeholder">
+      <text>图表区域</text>
+    </view>
+  </view>
+</view>

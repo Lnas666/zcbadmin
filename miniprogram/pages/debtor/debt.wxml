@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="list">
+    <view class="item" wx:for="{{list}}" wx:key="id">
+      <view class="item-header">
+        <text class="case-no">{{item.caseNo}}</text>
+        <text class="status status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+      <view class="item-body">
+        <view class="row">
+          <text class="label">欠款本金</text>
+          <text class="value">¥{{item.principal}}</text>
+        </view>
+        <view class="row">
+          <text class="label">利息</text>
+          <text class="value">¥{{item.interest}}</text>
+        </view>
+        <view class="row">
+          <text class="label">违约金</text>
+          <text class="value">¥{{item.penalty}}</text>
+        </view>
+        <view class="row total">
+          <text class="label">合计</text>
+          <text class="value">¥{{item.totalAmount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{list.length === 0}}">
+    <text>暂无欠款记录</text>
+  </view>
+</view>

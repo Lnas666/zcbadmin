@@ -1,0 +1,72 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/case/list",
+    "pages/case/detail",
+    "pages/follow/add",
+    "pages/follow/list",
+    "pages/repayment/add",
+    "pages/visit/clock",
+    "pages/visit/list",
+    "pages/statistics/index",
+    "pages/admin/index",
+    "pages/admin/approval",
+    "pages/admin/staff",
+    "pages/debtor/index",
+    "pages/debtor/debt",
+    "pages/debtor/repayment",
+    "pages/user/profile",
+    "pages/visitApp/index",
+    "pages/visitApp/taskList/taskList",
+    "pages/visitApp/taskDetail/taskDetail",
+    "pages/visitApp/addRecord/addRecord",
+    "pages/visitApp/caseSearch/caseSearch",
+    "packageAdmin/pages/project/list",
+    "packageAdmin/pages/project/detail",
+    "packageAdmin/pages/report/index",
+    "packageDebtor/pages/pay/index",
+    "packageDebtor/pages/pay/result"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1890ff",
+    "navigationBarTitleText": "催收管理系统",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1890ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "工作台"
+      },
+      {
+        "pagePath": "pages/case/list",
+        "text": "案件"
+      },
+      {
+        "pagePath": "pages/statistics/index",
+        "text": "统计"
+      },
+      {
+        "pagePath": "pages/user/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于外访打卡时记录您的位置信息"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,68 @@
+<view class="container">
+  <view class="form-section">
+    <view class="section-title">联系人信息</view>
+    <view class="form-item">
+      <text class="label">联系人姓名</text>
+      <input class="input" placeholder="请输入联系人姓名" data-field="contactName" bindinput="onInputChange" value="{{form.contactName}}" />
+    </view>
+    <view class="form-item">
+      <text class="label">与债务人关系</text>
+      <input class="input" placeholder="如: 本人、配偶、父母等" data-field="contactRelation" bindinput="onInputChange" value="{{form.contactRelation}}" />
+    </view>
+    <view class="form-item">
+      <text class="label">联系电话</text>
+      <input class="input" type="number" placeholder="请输入联系电话" data-field="contactPhone" bindinput="onInputChange" value="{{form.contactPhone}}" />
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">外访结果</view>
+    <view class="form-item">
+      <text class="label">外访结果</text>
+      <picker range="{{visitResults}}" bindchange="onVisitResultChange" value="{{visitResultIndex}}">
+        <view class="picker">
+          {{visitResultIndex >= 0 ? visitResults[visitResultIndex] : '请选择外访结果'}}
+        </view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">结果详情</text>
+      <textarea class="textarea" placeholder="请输入结果详情" data-field="resultDetail" bindinput="onInputChange" value="{{form.resultDetail}}" />
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">还款信息</view>
+    <view class="form-item">
+      <text class="label">承诺还款金额</text>
+      <input class="input" type="digit" placeholder="请输入金额" data-field="promiseAmount" bindinput="onInputChange" value="{{form.promiseAmount}}" />
+    </view>
+    <view class="form-item">
+      <text class="label">承诺还款日期</text>
+      <picker mode="date" bindchange="onDateChange" value="{{form.promiseDate}}">
+        <view class="picker">
+          {{form.promiseDate ? form.promiseDate : '请选择日期'}}
+        </view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">还款能力评估</text>
+      <picker range="{{repayAbilities}}" bindchange="onRepayAbilityChange" value="{{repayAbilityIndex}}">
+        <view class="picker">
+          {{repayAbilityIndex >= 0 ? repayAbilities[repayAbilityIndex] : '请选择还款能力'}}
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">跟进信息</view>
+    <view class="form-item full">
+      <textarea class="textarea full" placeholder="请输入跟进内容..." data-field="followContent" bindinput="onInputChange" value="{{form.followContent}}" />
+    </view>
+  </view>
+
+  <view class="submit-bar">
+    <button class="submit-btn" bindtap="submit">保存记录</button>
+  </view>
+</view>

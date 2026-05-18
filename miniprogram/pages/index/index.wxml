@@ -1,0 +1,113 @@
+<view class="container">
+  <view class="header">
+    <view class="user-info">
+      <view class="avatar">{{userInfo.nickName ? userInfo.nickName[0] : userInfo.userName[0]}}</view>
+      <view class="user-detail">
+        <text class="name">{{userInfo.nickName || userInfo.userName}}</text>
+        <text class="role">{{roleText}}</text>
+      </view>
+    </view>
+    <view class="date-info">
+      <text class="date">{{currentDate}}</text>
+      <text class="week">{{currentWeek}}</text>
+    </view>
+  </view>
+  
+  <view class="stats-card">
+    <view class="stats-title">今日工作概览</view>
+    <view class="stats-grid">
+      <view class="stat-item" bindtap="goToMyCases">
+        <text class="stat-value">{{stats.myCases}}</text>
+        <text class="stat-label">我的案件</text>
+      </view>
+      <view class="stat-item" bindtap="goToFollowList">
+        <text class="stat-value">{{stats.todayFollow}}</text>
+        <text class="stat-label">今日跟进</text>
+      </view>
+      <view class="stat-item" bindtap="goToRepayment">
+        <text class="stat-value">{{stats.todayRepayment}}</text>
+        <text class="stat-label">今日回款</text>
+      </view>
+      <view class="stat-item" bindtap="goToVisit">
+        <text class="stat-value">{{stats.todayVisit}}</text>
+        <text class="stat-label">今日外访</text>
+      </view>
+    </view>
+    <view class="stats-amount">
+      <text class="label">今日回款金额</text>
+      <text class="amount">¥{{stats.todayAmount}}</text>
+    </view>
+  </view>
+  
+  <view class="quick-actions">
+    <view class="section-title">快捷操作</view>
+    <view class="action-grid">
+      <view class="action-item" bindtap="goToAddFollow">
+        <view class="action-icon follow">
+          <text class="iconfont icon-edit"></text>
+        </view>
+        <text class="action-name">添加跟进</text>
+      </view>
+      <view class="action-item" bindtap="goToAddRepayment">
+        <view class="action-icon repayment">
+          <text class="iconfont icon-money"></text>
+        </view>
+        <text class="action-name">上报还款</text>
+      </view>
+      <view class="action-item" bindtap="goToVisitClock">
+        <view class="action-icon visit">
+          <text class="iconfont icon-location"></text>
+        </view>
+        <text class="action-name">外访打卡</text>
+      </view>
+      <view class="action-item" bindtap="scanCase">
+        <view class="action-icon scan">
+          <text class="iconfont icon-scan"></text>
+        </view>
+        <text class="action-name">扫码查案</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="todo-section">
+    <view class="section-header">
+      <text class="section-title">待办事项</text>
+      <text class="more" bindtap="goToTodoList">查看全部</text>
+    </view>
+    <view class="todo-list" wx:if="{{todoList.length > 0}}">
+      <view class="todo-item" wx:for="{{todoList}}" wx:key="id" bindtap="goToCaseDetail" data-id="{{item.caseId}}">
+        <view class="todo-info">
+          <text class="todo-title">{{item.debtorName}}</text>
+          <text class="todo-desc">{{item.content}}</text>
+        </view>
+        <view class="todo-time">{{item.time}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <text>暂无待办事项</text>
+    </view>
+  </view>
+  
+  <view class="recent-section">
+    <view class="section-header">
+      <text class="section-title">最近跟进</text>
+      <text class="more" bindtap="goToFollowList">查看全部</text>
+    </view>
+    <view class="recent-list" wx:if="{{recentFollows.length > 0}}">
+      <view class="recent-item" wx:for="{{recentFollows}}" wx:key="id" bindtap="goToCaseDetail" data-id="{{item.caseId}}">
+        <view class="recent-header">
+          <text class="debtor-name">{{item.debtorName}}</text>
+          <text class="follow-type tag {{item.typeClass}}">{{item.typeText}}</text>
+        </view>
+        <view class="recent-content">{{item.content}}</view>
+        <view class="recent-footer">
+          <text class="handler">{{item.handlerName}}</text>
+          <text class="time">{{item.createTime}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <text>暂无跟进记录</text>
+    </view>
+  </view>
+</view>

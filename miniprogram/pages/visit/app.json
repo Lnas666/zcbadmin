@@ -1,0 +1,64 @@
+{
+  "pages": [
+    "pages/visit/login",
+    "pages/visit/index",
+    "pages/visit/clock",
+    "pages/visit/route",
+    "pages/visit/customer",
+    "pages/visit/customer-detail",
+    "pages/visit/delay",
+    "pages/visit/return",
+    "pages/visit/history",
+    "pages/visit/profile"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1890ff",
+    "navigationBarTitleText": "外访工作台",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1890ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/visit/index",
+        "text": "工作台",
+        "iconPath": "/assets/icons/home.png",
+        "selectedIconPath": "/assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/visit/customer",
+        "text": "客户",
+        "iconPath": "/assets/icons/case.png",
+        "selectedIconPath": "/assets/icons/case-active.png"
+      },
+      {
+        "pagePath": "pages/visit/history",
+        "text": "记录",
+        "iconPath": "/assets/icons/chart.png",
+        "selectedIconPath": "/assets/icons/chart-active.png"
+      },
+      {
+        "pagePath": "pages/visit/profile",
+        "text": "我的",
+        "iconPath": "/assets/icons/user.png",
+        "selectedIconPath": "/assets/icons/user-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于外访打卡时记录您的位置信息"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

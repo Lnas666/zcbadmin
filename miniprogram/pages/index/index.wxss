@@ -1,0 +1,308 @@
+.container {
+  padding-bottom: 120rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  padding: 40rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  margin-right: 24rpx;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1890ff;
+}
+
+.user-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 8rpx;
+}
+
+.role {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.date-info {
+  text-align: right;
+}
+
+.date {
+  display: block;
+  font-size: 28rpx;
+  color: #fff;
+  margin-bottom: 8rpx;
+}
+
+.week {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.stats-card {
+  background-color: #fff;
+  margin: -30rpx 20rpx 20rpx;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.stats-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 24rpx;
+}
+
+.stats-grid {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 24rpx;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1890ff;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.stats-amount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.stats-amount .label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.stats-amount .amount {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ff4d4f;
+}
+
+.quick-actions {
+  padding: 0 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.action-grid {
+  display: flex;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx 0;
+}
+
+.action-item {
+  flex: 1;
+  text-align: center;
+}
+
+.action-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16rpx;
+}
+
+.action-icon .iconfont {
+  font-size: 40rpx;
+  color: #fff;
+}
+
+.action-icon.follow {
+  background: linear-gradient(135deg, #1890ff 0%, #40a9ff 100%);
+}
+
+.action-icon.repayment {
+  background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
+}
+
+.action-icon.visit {
+  background: linear-gradient(135deg, #fa8c16 0%, #ffa940 100%);
+}
+
+.action-icon.scan {
+  background: linear-gradient(135deg, #722ed1 0%, #9254de 100%);
+}
+
+.action-name {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.todo-section,
+.recent-section {
+  padding: 0 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.more {
+  font-size: 26rpx;
+  color: #1890ff;
+}
+
+.todo-list {
+  background-color: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-info {
+  flex: 1;
+}
+
+.todo-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.todo-desc {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.todo-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.recent-list {
+  background-color: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.recent-item {
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.recent-item:last-child {
+  border-bottom: none;
+}
+
+.recent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.debtor-name {
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.follow-type {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+}
+
+.tag-phone {
+  background-color: #e6f7ff;
+  color: #1890ff;
+}
+
+.tag-visit {
+  background-color: #fff7e6;
+  color: #fa8c16;
+}
+
+.tag-message {
+  background-color: #f6ffed;
+  color: #52c41a;
+}
+
+.recent-content {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.recent-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.empty {
+  padding: 60rpx 0;
+  text-align: center;
+  color: #999;
+  font-size: 28rpx;
+}

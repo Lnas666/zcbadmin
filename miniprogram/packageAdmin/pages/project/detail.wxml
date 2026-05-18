@@ -1,0 +1,34 @@
+<view class="container">
+  <view class="header-card">
+    <text class="project-name">{{project.projectName}}</text>
+    <text class="status status-{{project.status}}">{{project.statusText}}</text>
+  </view>
+  <view class="info-card">
+    <view class="info-item">
+      <text class="label">案件数量</text>
+      <text class="value">{{project.caseCount}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">创建时间</text>
+      <text class="value">{{project.createdAt}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">负责人</text>
+      <text class="value">{{project.managerName}}</text>
+    </view>
+  </view>
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="value">{{stats.totalAmount}}</text>
+      <text class="label">总金额</text>
+    </view>
+    <view class="stat-item">
+      <text class="value">{{stats.paidAmount}}</text>
+      <text class="label">已回款</text>
+    </view>
+    <view class="stat-item">
+      <text class="value">{{stats.rate}}%</text>
+      <text class="label">回款率</text>
+    </view>
+  </view>
+</view>

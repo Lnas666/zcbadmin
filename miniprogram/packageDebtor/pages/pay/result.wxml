@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="result-card">
+    <view class="icon {{status === 'success' ? 'success' : 'fail'}}">
+      <text class="iconfont {{status === 'success' ? 'icon-success' : 'icon-fail'}}"></text>
+    </view>
+    <text class="title">{{status === 'success' ? '还款成功' : '还款失败'}}</text>
+    <text class="desc">{{status === 'success' ? '您的还款申请已提交，请等待确认' : '还款失败，请稍后重试'}}</text>
+  </view>
+  
+  <view class="action-bar">
+    <button class="btn-primary" bindtap="goBack">返回首页</button>
+    <button class="btn-default" bindtap="goToRecords" wx:if="{{status === 'success'}}">查看记录</button>
+  </view>
+</view>

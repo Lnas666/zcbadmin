@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="header">
+    <text class="title">管理后台</text>
+  </view>
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goToApproval">
+      <text class="iconfont icon-approval"></text>
+      <text class="name">审批管理</text>
+      <text class="iconfont icon-arrow-right"></text>
+    </view>
+    <view class="menu-item" bindtap="goToStaff">
+      <text class="iconfont icon-user"></text>
+      <text class="name">人员管理</text>
+      <text class="iconfont icon-arrow-right"></text>
+    </view>
+  </view>
+</view>

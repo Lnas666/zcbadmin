@@ -1,0 +1,96 @@
+<view class="container">
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'clock' ? 'active' : ''}}" bindtap="changeTab" data-tab="clock">打卡记录</view>
+    <view class="tab-item {{currentTab === 'visit' ? 'active' : ''}}" bindtap="changeTab" data-tab="visit">外访记录</view>
+  </view>
+  
+  <view class="clock-section" wx:if="{{currentTab === 'clock'}}">
+    <view class="month-selector">
+      <text class="iconfont icon-arrow-left" bindtap="prevMonth"></text>
+      <text class="month">{{currentMonth}}</text>
+      <text class="iconfont icon-arrow-right" bindtap="nextMonth"></text>
+    </view>
+    
+    <view class="stats-card">
+      <view class="stat-item">
+        <text class="value">{{clockStats.totalDays}}</text>
+        <text class="label">出勤天数</text>
+      </view>
+      <view class="stat-item">
+        <text class="value">{{clockStats.lateDays}}</text>
+        <text class="label">迟到天数</text>
+      </view>
+      <view class="stat-item">
+        <text class="value">{{clockStats.earlyDays}}</text>
+        <text class="label">早退天数</text>
+      </view>
+      <view class="stat-item">
+        <text class="value">{{clockStats.totalHours}}</text>
+        <text class="label">工作时长</text>
+      </view>
+    </view>
+    
+    <view class="record-list">
+      <view class="record-item" wx:for="{{clockRecords}}" wx:key="id">
+        <view class="record-date">
+          <text class="day">{{item.day}}</text>
+          <text class="week">{{item.week}}</text>
+        </view>
+        <view class="record-info">
+          <view class="time-row">
+            <text class="label">上班：</text>
+            <text class="time {{item.clockInLate ? 'late' : ''}}">{{item.clockInTime || '--:--'}}</text>
+            <text class="tag late" wx:if="{{item.clockInLate}}">迟到</text>
+          </view>
+          <view class="time-row">
+            <text class="label">下班：</text>
+            <text class="time {{item.clockOutEarly ? 'early' : ''}}">{{item.clockOutTime || '--:--'}}</text>
+            <text class="tag early" wx:if="{{item.clockOutEarly}}">早退</text>
+          </view>
+          <view class="time-row">
+            <text class="label">时长：</text>
+            <text class="time">{{item.workHours}}小时</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="visit-section" wx:if="{{currentTab === 'visit'}}">
+    <view class="filter-bar">
+      <picker mode="date" value="{{filterDate}}" bindchange="onDateChange">
+        <view class="date-picker">
+          <text>{{filterDate || '选择日期'}}</text>
+          <text class="iconfont icon-calendar"></text>
+        </view>
+      </picker>
+      <text class="clear-btn" wx:if="{{filterDate}}" bindtap="clearFilter">清除</text>
+    </view>
+    
+    <view class="visit-list">
+      <view class="visit-item" wx:for="{{visitRecords}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="visit-header">
+          <text class="customer-name">{{item.customerName}}</text>
+          <text class="visit-time">{{item.visitTime}}</text>
+        </view>
+        <view class="visit-body">
+          <view class="info-row">
+            <text class="iconfont icon-location"></text>
+            <text class="address">{{item.address}}</text>
+          </view>
+          <view class="info-row">
+            <text class="iconfont icon-result"></text>
+            <text class="result">{{item.visitResult}}</text>
+          </view>
+        </view>
+        <view class="visit-footer">
+          <text class="tag result-{{item.contactResult}}">{{item.contactResultText}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="empty" wx:if="{{visitRecords.length === 0 && !loading}}">
+      <text>暂无外访记录</text>
+    </view>
+  </view>
+</view>

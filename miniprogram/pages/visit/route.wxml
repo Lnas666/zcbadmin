@@ -1,0 +1,82 @@
+<view class="container">
+  <view class="header">
+    <text class="title">选择外访路线</text>
+    <text class="subtitle">请选择今日外访路线，系统将为您规划最优路径</text>
+  </view>
+  
+  <view class="route-list">
+    <view class="route-item {{selectedRoute === item.id ? 'selected' : ''}}" 
+          wx:for="{{routeList}}" wx:key="id" 
+          bindtap="selectRoute" data-id="{{item.id}}">
+      <view class="route-header">
+        <text class="route-name">{{item.routeName}}</text>
+        <text class="customer-count">{{item.customerCount}}位客户</text>
+      </view>
+      <view class="route-info">
+        <view class="info-item">
+          <text class="iconfont icon-location"></text>
+          <text>{{item.area}}</text>
+        </view>
+        <view class="info-item">
+          <text class="iconfont icon-time"></text>
+          <text>预计{{item.estimatedTime}}小时</text>
+        </view>
+        <view class="info-item">
+          <text class="iconfont icon-distance"></text>
+          <text>约{{item.distance}}公里</text>
+        </view>
+      </view>
+      <view class="route-tags">
+        <text class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="route-status" wx:if="{{item.status}}">
+        <text class="status {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="empty" wx:if="{{routeList.length === 0 && !loading}}">
+    <view class="empty-icon">🚫</view>
+    <text>暂无可选路线</text>
+    <text class="empty-tip">请联系管理员分配外访任务</text>
+  </view>
+  
+  <view class="footer" wx:if="{{selectedRoute}}">
+    <view class="selected-info">
+      <text class="label">已选择：</text>
+      <text class="route-name">{{selectedRouteName}}</text>
+      <text class="customer-count">{{selectedCustomerCount}}位客户</text>
+    </view>
+    <button class="btn-confirm" bindtap="confirmRoute">确认选择</button>
+  </view>
+</view>
+
+<view class="customer-popup" wx:if="{{showCustomerPopup}}" bindtap="hideCustomerPopup">
+  <view class="customer-content" catchtap="stopPropagation">
+    <view class="popup-header">
+      <text class="title">路线客户列表</text>
+      <text class="close iconfont icon-close" bindtap="hideCustomerPopup"></text>
+    </view>
+    
+    <view class="customer-list">
+      <view class="customer-item" wx:for="{{customerList}}" wx:key="id" bindtap="goToCustomerDetail" data-id="{{item.id}}">
+        <view class="customer-info">
+          <text class="name">{{item.customerName}}</text>
+          <text class="phone">{{item.phone}}</text>
+        </view>
+        <view class="customer-address">
+          <text class="iconfont icon-location"></text>
+          <text>{{item.address}}</text>
+        </view>
+        <view class="customer-tags">
+          <text class="tag priority-{{item.priority}}">{{item.priorityText}}</text>
+          <text class="tag amount">¥{{item.amount}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="popup-footer">
+      <button class="btn-start" bindtap="startVisit">开始外访</button>
+    </view>
+  </view>
+</view>

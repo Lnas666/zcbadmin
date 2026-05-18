@@ -1,0 +1,108 @@
+<view class="container">
+  <view class="search-bar">
+    <view class="search-input">
+      <text class="iconfont icon-search"></text>
+      <input type="text" placeholder="搜索姓名/电话/案件号" value="{{keyword}}" bindinput="onSearchInput" confirm-type="search" bindconfirm="onSearch" />
+    </view>
+    <view class="filter-btn" bindtap="showFilter">
+      <text class="iconfont icon-filter"></text>
+      <text>筛选</text>
+    </view>
+  </view>
+  
+  <view class="filter-tags" wx:if="{{filterTags.length > 0}}">
+    <view class="tag-item" wx:for="{{filterTags}}" wx:key="value">
+      <text>{{item.label}}</text>
+      <text class="iconfont icon-close" bindtap="removeFilter" data-value="{{item.value}}"></text>
+    </view>
+  </view>
+  
+  <view class="case-list">
+    <view class="case-item" wx:for="{{caseList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="case-header">
+        <text class="case-no">{{item.caseNo}}</text>
+        <text class="status {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+      <view class="case-body">
+        <view class="info-row">
+          <text class="label">债务人：</text>
+          <text class="value">{{item.debtorName}}</text>
+          <text class="phone-btn iconfont icon-phone" catchtap="makeCall" data-phone="{{item.debtorPhone}}"></text>
+        </view>
+        <view class="info-row">
+          <text class="label">联系电话：</text>
+          <text class="value">{{item.phoneDisplay}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">欠款金额：</text>
+          <text class="value money">¥{{item.debtAmount}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">逾期天数：</text>
+          <text class="value">{{item.overdueDays}}天</text>
+        </view>
+      </view>
+      <view class="case-footer">
+        <text class="project">{{item.projectName}}</text>
+        <text class="time">{{item.assignTime}}</text>
+      </view>
+    </view>
+    
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    
+    <view class="no-more" wx:if="{{!loading && !hasMore && caseList.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+    
+    <view class="empty" wx:if="{{!loading && caseList.length === 0}}">
+      <view class="empty-icon">📭</view>
+      <text>暂无案件数据</text>
+    </view>
+  </view>
+</view>
+
+<view class="filter-popup" wx:if="{{showFilterPopup}}" bindtap="hideFilter">
+  <view class="filter-content" catchtap="stopPropagation">
+    <view class="filter-header">
+      <text class="title">筛选条件</text>
+      <text class="reset" bindtap="resetFilter">重置</text>
+    </view>
+    
+    <view class="filter-section">
+      <text class="section-title">案件状态</text>
+      <view class="option-list">
+        <view class="option-item {{filter.status === item.value ? 'active' : ''}}" 
+              wx:for="{{statusOptions}}" wx:key="value" 
+              bindtap="selectStatus" data-value="{{item.value}}">
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+    
+    <view class="filter-section">
+      <text class="section-title">所属项目</text>
+      <picker mode="selector" range="{{projectOptions}}" range-key="label" bindchange="selectProject">
+        <view class="picker-value">
+          {{selectedProjectName || '请选择项目'}}
+          <text class="iconfont icon-arrow-right"></text>
+        </view>
+      </picker>
+    </view>
+    
+    <view class="filter-section">
+      <text class="section-title">欠款金额</text>
+      <view class="amount-range">
+        <input type="digit" placeholder="最小金额" value="{{filter.minAmount}}" bindinput="onMinAmountInput" />
+        <text>-</text>
+        <input type="digit" placeholder="最大金额" value="{{filter.maxAmount}}" bindinput="onMaxAmountInput" />
+      </view>
+    </view>
+    
+    <view class="filter-actions">
+      <button class="btn-cancel" bindtap="hideFilter">取消</button>
+      <button class="btn-confirm" bindtap="applyFilter">确定</button>
+    </view>
+  </view>
+</view>

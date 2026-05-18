@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="search-bar">
+    <view class="search-input">
+      <text class="search-icon">🔍</text>
+      <input placeholder="搜索案件编号/姓名/电话" value="{{keyword}}" bindinput="onInputChange" bindconfirm="search" />
+      <text class="clear-btn" wx:if="{{keyword}}" bindtap="clearSearch">✕</text>
+    </view>
+    <button class="search-btn" bindtap="search">搜索</button>
+  </view>
+
+  <view class="result-list" wx:if="{{searched}}">
+    <view class="result-count">找到 {{caseList.length}} 条结果</view>
+    
+    <view class="case-item" wx:for="{{caseList}}" wx:key="id">
+      <view class="case-header" bindtap="goToCase" data-id="{{item.id}}">
+        <text class="case-no">{{item.caseNo}}</text>
+        <text class="debt-amount">¥{{item.debtAmount}}</text>
+      </view>
+      <view class="case-body" bindtap="goToCase" data-id="{{item.id}}">
+        <view class="debtor-info">
+          <text class="debtor-name">{{item.debtorName}}</text>
+          <text class="debtor-phone">{{item.debtorPhone}}</text>
+        </view>
+        <view class="address">📍 {{item.address || '暂无地址'}}</view>
+      </view>
+      <view class="case-actions">
+        <view class="action-btn call" bindtap="makeCall" data-phone="{{item.debtorPhone}}">
+          <text>📞 拨打</text>
+        </view>
+        <view class="action-btn task" bindtap="createTask" data-id="{{item.id}}">
+          <text>📋 创建任务</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{caseList.length === 0 && !loading}}">
+      <text>未找到相关案件</text>
+    </view>
+  </view>
+
+  <view class="tips" wx:if="{{!searched}}">
+    <view class="tip-item">
+      <text class="tip-icon">💡</text>
+      <text class="tip-text">输入案件编号、债务人姓名或电话进行搜索</text>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>搜索中...</text>
+  </view>
+</view>

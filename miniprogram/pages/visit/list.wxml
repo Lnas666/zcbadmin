@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="list">
+    <view class="item" wx:for="{{list}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="item-header">
+        <text class="name">{{item.customerName}}</text>
+        <text class="status status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+      <view class="item-body">
+        <text class="address">{{item.address}}</text>
+      </view>
+      <view class="item-footer">
+        <text class="time">{{item.visitTime}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{list.length === 0}}">
+    <text>暂无外访记录</text>
+  </view>
+</view>

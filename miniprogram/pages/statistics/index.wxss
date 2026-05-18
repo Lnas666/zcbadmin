@@ -1,0 +1,226 @@
+.container {
+  padding-bottom: 120rpx;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.date-picker {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  color: #fff;
+}
+
+.date-picker .iconfont {
+  margin-left: 8rpx;
+}
+
+.overview-card {
+  background-color: #fff;
+  margin: -30rpx 20rpx 20rpx;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.overview-title {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 16rpx;
+}
+
+.overview-amount {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.overview-compare {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.overview-compare .up {
+  color: #52c41a;
+}
+
+.overview-compare .down {
+  color: #ff4d4f;
+}
+
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.stat-card {
+  width: 50%;
+  background-color: #fff;
+  padding: 30rpx;
+  box-sizing: border-box;
+  text-align: center;
+  border-right: 1rpx solid #f5f5f5;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.stat-card:nth-child(2n) {
+  border-right: none;
+}
+
+.stat-card:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+
+.stat-value {
+  display: block;
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #1890ff;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.chart-section {
+  background-color: #fff;
+  margin: 0 20rpx 20rpx;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.chart-tabs {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.tab {
+  padding: 8rpx 24rpx;
+  font-size: 26rpx;
+  color: #999;
+  margin-right: 20rpx;
+}
+
+.tab.active {
+  color: #1890ff;
+  border-bottom: 4rpx solid #1890ff;
+}
+
+.chart-container {
+  width: 100%;
+  height: 400rpx;
+}
+
+.ranking-section {
+  background-color: #fff;
+  margin: 0 20rpx;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.more {
+  font-size: 26rpx;
+  color: #1890ff;
+}
+
+.ranking-list {
+  padding: 0;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.ranking-item:last-child {
+  border-bottom: none;
+}
+
+.ranking-index {
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #999;
+  margin-right: 16rpx;
+}
+
+.ranking-index.top {
+  background-color: #1890ff;
+  color: #fff;
+}
+
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  background-color: #1890ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.ranking-info {
+  flex: 1;
+}
+
+.ranking-info .name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 4rpx;
+}
+
+.ranking-info .count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.ranking-item .amount {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ff4d4f;
+}

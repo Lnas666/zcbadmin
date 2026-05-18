@@ -1,0 +1,201 @@
+.container {
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+.tabs {
+  display: flex;
+  background: #fff;
+  padding: 20rpx 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+}
+
+.tab-item.active {
+  color: #667eea;
+  font-weight: bold;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background: #667eea;
+  border-radius: 2rpx;
+}
+
+.task-list {
+  padding: 20rpx;
+}
+
+.task-item {
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.task-info {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.task-no {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.task-status {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.status-0 {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.status-1 {
+  background: #e3f2fd;
+  color: #2196f3;
+}
+
+.status-2 {
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.status-3 {
+  background: #f5f5f5;
+  color: #999;
+}
+
+.priority {
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.priority-3 {
+  background: #ffebee;
+  color: #f44336;
+}
+
+.priority-2 {
+  background: #fff8e1;
+  color: #ff9800;
+}
+
+.priority-1 {
+  background: #f5f5f5;
+  color: #999;
+}
+
+.task-body {
+  padding: 24rpx;
+}
+
+.debtor-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.debtor-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 16rpx;
+}
+
+.debtor-phone {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.address-row {
+  margin-bottom: 12rpx;
+}
+
+.address {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.date-row {
+  display: flex;
+  align-items: center;
+}
+
+.plan-date {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.task-actions {
+  display: flex;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.action-btn {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 26rpx;
+  border-right: 1rpx solid #f0f0f0;
+}
+
+.action-btn:last-child {
+  border-right: none;
+}
+
+.action-btn.call {
+  color: #4caf50;
+}
+
+.action-btn.map {
+  color: #2196f3;
+}
+
+.action-btn.accept {
+  color: #ff9800;
+}
+
+.action-btn.start {
+  color: #667eea;
+}
+
+.action-btn.detail {
+  color: #999;
+}
+
+.loading, .empty, .no-more {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

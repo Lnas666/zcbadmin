@@ -1,0 +1,88 @@
+<view class="container">
+  <view class="header">
+    <view class="user-info">
+      <view class="avatar">{{userInfo.nickName ? userInfo.nickName[0] : userInfo.userName[0]}}</view>
+      <view class="user-detail">
+        <text class="name">{{userInfo.nickName || userInfo.userName}}</text>
+        <text class="role">{{roleText}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="menu-section">
+    <view class="menu-group">
+      <view class="menu-item" bindtap="goToProfile">
+        <view class="menu-icon">
+          <text class="iconfont icon-user"></text>
+        </view>
+        <text class="menu-text">个人信息</text>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+      <view class="menu-item" bindtap="goToPassword">
+        <view class="menu-icon">
+          <text class="iconfont icon-lock"></text>
+        </view>
+        <text class="menu-text">修改密码</text>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+      <view class="menu-item" bindtap="bindPhone">
+        <view class="menu-icon">
+          <text class="iconfont icon-phone"></text>
+        </view>
+        <text class="menu-text">绑定手机</text>
+        <text class="menu-value">{{userInfo.phone || '未绑定'}}</text>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+    </view>
+    
+    <view class="menu-group">
+      <view class="menu-item" bindtap="goToMyCases">
+        <view class="menu-icon">
+          <text class="iconfont icon-file"></text>
+        </view>
+        <text class="menu-text">我的案件</text>
+        <text class="menu-badge">{{myCaseCount}}</text>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+      <view class="menu-item" bindtap="goToMyFollows">
+        <view class="menu-icon">
+          <text class="iconfont icon-edit"></text>
+        </view>
+        <text class="menu-text">跟进记录</text>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+      <view class="menu-item" bindtap="goToMyRepayments">
+        <view class="menu-icon">
+          <text class="iconfont icon-money"></text>
+        </view>
+        <text class="menu-text">还款记录</text>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+    </view>
+    
+    <view class="menu-group">
+      <view class="menu-item" bindtap="clearCache">
+        <view class="menu-icon">
+          <text class="iconfont icon-delete"></text>
+        </view>
+        <text class="menu-text">清除缓存</text>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+      <view class="menu-item" bindtap="showAbout">
+        <view class="menu-icon">
+          <text class="iconfont icon-info"></text>
+        </view>
+        <text class="menu-text">关于我们</text>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="logout-section">
+    <button class="btn-logout" bindtap="handleLogout">退出登录</button>
+  </view>
+  
+  <view class="version">
+    <text>版本 1.0.0</text>
+  </view>
+</view>

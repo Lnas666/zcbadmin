@@ -1,0 +1,186 @@
+<view class="container">
+  <view class="search-bar">
+    <view class="search-input">
+      <text class="iconfont icon-search"></text>
+      <input type="text" placeholder="搜索客户姓名/电话" value="{{keyword}}" bindinput="onSearchInput" confirm-type="search" bindconfirm="onSearch" />
+    </view>
+    <view class="filter-btn" bindtap="showFilterPopup">
+      <text class="iconfont icon-filter"></text>
+    </view>
+  </view>
+  
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'all' ? 'active' : ''}}" bindtap="changeTab" data-tab="all">
+      <text>全部</text>
+      <text class="count" wx:if="{{counts.all > 0}}">{{counts.all}}</text>
+    </view>
+    <view class="tab-item {{currentTab === 'pending' ? 'active' : ''}}" bindtap="changeTab" data-tab="pending">
+      <text>待处理</text>
+      <text class="count" wx:if="{{counts.pending > 0}}">{{counts.pending}}</text>
+    </view>
+    <view class="tab-item {{currentTab === 'processing' ? 'active' : ''}}" bindtap="changeTab" data-tab="processing">
+      <text>进行中</text>
+      <text class="count" wx:if="{{counts.processing > 0}}">{{counts.processing}}</text>
+    </view>
+    <view class="tab-item {{currentTab === 'completed' ? 'active' : ''}}" bindtap="changeTab" data-tab="completed">
+      <text>已完成</text>
+    </view>
+  </view>
+  
+  <view class="customer-list">
+    <view class="customer-item" wx:for="{{customerList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="customer-header">
+        <view class="customer-info">
+          <text class="name">{{item.customerName}}</text>
+          <text class="tag priority-{{item.priority}}">{{item.priorityText}}</text>
+        </view>
+        <text class="status {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+      
+      <view class="customer-body">
+        <view class="info-row">
+          <text class="iconfont icon-phone"></text>
+          <text class="phone">{{item.phone}}</text>
+          <text class="call-btn" catchtap="makeCall" data-phone="{{item.phone}}">拨打</text>
+        </view>
+        <view class="info-row">
+          <text class="iconfont icon-location"></text>
+          <text class="address">{{item.address}}</text>
+          <text class="nav-btn" catchtap="navigate" data-item="{{item}}">导航</text>
+        </view>
+        <view class="info-row">
+          <text class="iconfont icon-money"></text>
+          <text class="amount">¥{{item.amount}}</text>
+        </view>
+      </view>
+      
+      <view class="customer-footer">
+        <view class="delay-info" wx:if="{{item.delayDays > 0}}">
+          <text class="iconfont icon-warning"></text>
+          <text>已延迟{{item.delayDays}}天</text>
+        </view>
+        <view class="actions">
+          <button class="action-btn delay" catchtap="showDelayPopup" data-item="{{item}}" wx:if="{{item.status !== 2}}">延迟</button>
+          <button class="action-btn return" catchtap="showReturnPopup" data-item="{{item}}" wx:if="{{item.status !== 2}}">退单</button>
+        </view>
+      </view>
+    </view>
+    
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    
+    <view class="no-more" wx:if="{{!loading && !hasMore && customerList.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+    
+    <view class="empty" wx:if="{{!loading && customerList.length === 0}}">
+      <view class="empty-icon">📭</view>
+      <text>暂无客户数据</text>
+    </view>
+  </view>
+</view>
+
+<view class="filter-popup" wx:if="{{showFilter}}" bindtap="hideFilter">
+  <view class="filter-content" catchtap="stopPropagation">
+    <view class="filter-header">
+      <text class="title">筛选条件</text>
+      <text class="reset" bindtap="resetFilter">重置</text>
+    </view>
+    
+    <view class="filter-section">
+      <text class="section-title">优先级</text>
+      <view class="option-list">
+        <view class="option-item {{filter.priority === '' ? 'active' : ''}}" bindtap="selectPriority" data-value="">全部</view>
+        <view class="option-item {{filter.priority === 1 ? 'active' : ''}}" bindtap="selectPriority" data-value="1">高优先</view>
+        <view class="option-item {{filter.priority === 2 ? 'active' : ''}}" bindtap="selectPriority" data-value="2">中优先</view>
+        <view class="option-item {{filter.priority === 3 ? 'active' : ''}}" bindtap="selectPriority" data-value="3">低优先</view>
+      </view>
+    </view>
+    
+    <view class="filter-section">
+      <text class="section-title">欠款金额</text>
+      <view class="amount-range">
+        <input type="digit" placeholder="最小" value="{{filter.minAmount}}" bindinput="onMinAmountInput" />
+        <text>-</text>
+        <input type="digit" placeholder="最大" value="{{filter.maxAmount}}" bindinput="onMaxAmountInput" />
+      </view>
+    </view>
+    
+    <view class="filter-actions">
+      <button class="btn-cancel" bindtap="hideFilter">取消</button>
+      <button class="btn-confirm" bindtap="applyFilter">确定</button>
+    </view>
+  </view>
+</view>
+
+<view class="delay-popup" wx:if="{{showDelay}}" bindtap="hideDelayPopup">
+  <view class="delay-content" catchtap="stopPropagation">
+    <view class="popup-header">
+      <text class="title">排程延迟</text>
+      <text class="close iconfont icon-close" bindtap="hideDelayPopup"></text>
+    </view>
+    
+    <view class="popup-body">
+      <view class="customer-preview">
+        <text class="name">{{selectedCustomer.customerName}}</text>
+        <text class="amount">¥{{selectedCustomer.amount}}</text>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">延迟天数</text>
+        <picker mode="selector" range="{{delayDays}}" range-key="label" bindchange="selectDelayDays">
+          <view class="picker-value">
+            {{selectedDelayDays || '请选择'}}
+            <text class="iconfont icon-arrow-right"></text>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">延迟原因</text>
+        <textarea placeholder="请输入延迟原因" value="{{delayReason}}" bindinput="onDelayReasonInput" maxlength="200"></textarea>
+      </view>
+    </view>
+    
+    <view class="popup-footer">
+      <button class="btn-submit" bindtap="submitDelay">确认延迟</button>
+    </view>
+  </view>
+</view>
+
+<view class="return-popup" wx:if="{{showReturn}}" bindtap="hideReturnPopup">
+  <view class="return-content" catchtap="stopPropagation">
+    <view class="popup-header">
+      <text class="title">退单处理</text>
+      <text class="close iconfont icon-close" bindtap="hideReturnPopup"></text>
+    </view>
+    
+    <view class="popup-body">
+      <view class="customer-preview">
+        <text class="name">{{selectedCustomer.customerName}}</text>
+        <text class="amount">¥{{selectedCustomer.amount}}</text>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">退单原因</text>
+        <view class="reason-list">
+          <view class="reason-item {{returnReason === item ? 'active' : ''}}" 
+                wx:for="{{returnReasons}}" wx:key="*this" 
+                bindtap="selectReturnReason" data-reason="{{item}}">
+            {{item}}
+          </view>
+        </view>
+      </view>
+      
+      <view class="form-item" wx:if="{{returnReason === '其他'}}">
+        <text class="label">详细说明</text>
+        <textarea placeholder="请输入详细说明" value="{{returnDetail}}" bindinput="onReturnDetailInput" maxlength="200"></textarea>
+      </view>
+    </view>
+    
+    <view class="popup-footer">
+      <button class="btn-submit danger" bindtap="submitReturn">确认退单</button>
+    </view>
+  </view>
+</view>

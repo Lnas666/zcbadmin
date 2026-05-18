@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="search-bar">
+    <input type="text" placeholder="搜索员工姓名" value="{{keyword}}" bindinput="onSearchInput" />
+  </view>
+  <view class="list">
+    <view class="item" wx:for="{{list}}" wx:key="id">
+      <view class="avatar">{{item.name[0]}}</view>
+      <view class="info">
+        <text class="name">{{item.name}}</text>
+        <text class="dept">{{item.deptName}}</text>
+      </view>
+      <text class="status status-{{item.status}}">{{item.status === 1 ? '在职' : '离职'}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,37 @@
+<view class="login-container">
+  <view class="login-header">
+    <view class="logo-text">催收</view>
+    <text class="title">催收管理系统</text>
+    <text class="subtitle">移动办公，高效催收</text>
+  </view>
+  
+  <view class="login-form">
+    <view class="form-item">
+      <text class="iconfont icon-user"></text>
+      <input class="input" type="text" placeholder="请输入用户名" value="{{username}}" bindinput="onUsernameInput" />
+    </view>
+    
+    <view class="form-item">
+      <text class="iconfont icon-lock"></text>
+      <input class="input" type="password" placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput" />
+    </view>
+    
+    <button class="btn-login" bindtap="handleLogin" loading="{{loading}}">登录</button>
+    
+    <view class="login-tips">
+      <text>使用微信快捷登录</text>
+    </view>
+    
+    <button class="btn-wechat" open-type="getPhoneNumber" bindgetphonenumber="handleWechatLogin">
+      <text class="iconfont icon-wechat"></text>
+      <text>微信一键登录</text>
+    </button>
+  </view>
+  
+  <view class="login-footer">
+    <text>登录即表示同意</text>
+    <text class="link" bindtap="showAgreement" data-type="user">《用户协议》</text>
+    <text>和</text>
+    <text class="link" bindtap="showAgreement" data-type="privacy">《隐私政策》</text>
+  </view>
+</view>

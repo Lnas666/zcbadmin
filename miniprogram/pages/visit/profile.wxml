@@ -1,0 +1,101 @@
+<view class="container">
+  <view class="header">
+    <view class="user-card">
+      <view class="user-info">
+        <view class="avatar">{{userInfo.nickName ? userInfo.nickName[0] : userInfo.userName[0]}}</view>
+        <view class="user-detail">
+          <text class="name">{{userInfo.nickName || userInfo.userName}}</text>
+          <text class="dept">{{userInfo.deptName || '外访部'}}</text>
+        </view>
+      </view>
+      <text class="iconfont icon-arrow-right" bindtap="editProfile"></text>
+    </view>
+  </view>
+  
+  <view class="stats-section">
+    <view class="stats-title">本月业绩</view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="value">{{monthStats.visitCount}}</text>
+        <text class="label">外访次数</text>
+      </view>
+      <view class="stat-item">
+        <text class="value">{{monthStats.customerCount}}</text>
+        <text class="label">客户数量</text>
+      </view>
+      <view class="stat-item">
+        <text class="value">{{monthStats.successRate}}%</text>
+        <text class="label">成功率</text>
+      </view>
+      <view class="stat-item">
+        <text class="value">{{monthStats.clockDays}}</text>
+        <text class="label">出勤天数</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="menu-section">
+    <view class="menu-group">
+      <view class="menu-item" bindtap="goToHistory">
+        <view class="menu-left">
+          <text class="iconfont icon-history"></text>
+          <text class="menu-text">外访记录</text>
+        </view>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+      <view class="menu-item" bindtap="goToClockHistory">
+        <view class="menu-left">
+          <text class="iconfont icon-clock"></text>
+          <text class="menu-text">打卡记录</text>
+        </view>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+      <view class="menu-item" bindtap="goToDelay">
+        <view class="menu-left">
+          <text class="iconfont icon-delay"></text>
+          <text class="menu-text">延迟记录</text>
+        </view>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+      <view class="menu-item" bindtap="goToReturn">
+        <view class="menu-left">
+          <text class="iconfont icon-return"></text>
+          <text class="menu-text">退单记录</text>
+        </view>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+    </view>
+    
+    <view class="menu-group">
+      <view class="menu-item" bindtap="goToSettings">
+        <view class="menu-left">
+          <text class="iconfont icon-setting"></text>
+          <text class="menu-text">系统设置</text>
+        </view>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+      <view class="menu-item" bindtap="goToHelp">
+        <view class="menu-left">
+          <text class="iconfont icon-help"></text>
+          <text class="menu-text">帮助中心</text>
+        </view>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+      <view class="menu-item" bindtap="goToAbout">
+        <view class="menu-left">
+          <text class="iconfont icon-info"></text>
+          <text class="menu-text">关于我们</text>
+        </view>
+        <text class="iconfont icon-arrow-right"></text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+  </view>
+  
+  <view class="version">
+    <text>版本 1.0.0</text>
+  </view>
+</view>

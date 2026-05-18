@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="form-card">
+    <view class="form-item">
+      <text class="label">还款金额</text>
+      <input type="digit" placeholder="请输入还款金额" value="{{amount}}" bindinput="onAmountInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">还款方式</text>
+      <picker mode="selector" range="{{payTypes}}" range-key="label" bindchange="onPayTypeChange">
+        <view class="picker-value">{{payType || '请选择'}}<text class="iconfont icon-arrow-right"></text></view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">还款日期</text>
+      <picker mode="date" value="{{payDate}}" bindchange="onPayDateChange">
+        <view class="picker-value">{{payDate || '请选择'}}<text class="iconfont icon-arrow-right"></text></view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">备注</text>
+      <textarea placeholder="请输入备注" value="{{remark}}" bindinput="onRemarkInput" maxlength="200"></textarea>
+    </view>
+  </view>
+  <view class="submit-bar">
+    <button class="btn-submit" bindtap="submit">提交</button>
+  </view>
+</view>

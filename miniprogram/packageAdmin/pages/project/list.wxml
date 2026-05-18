@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="search-bar">
+    <input type="text" placeholder="搜索项目名称" value="{{keyword}}" bindinput="onSearchInput" />
+  </view>
+  <view class="list">
+    <view class="item" wx:for="{{list}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="item-header">
+        <text class="name">{{item.projectName}}</text>
+        <text class="status status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+      <view class="item-body">
+        <view class="row">
+          <text class="label">案件数量</text>
+          <text class="value">{{item.caseCount}}</text>
+        </view>
+        <view class="row">
+          <text class="label">创建时间</text>
+          <text class="value">{{item.createdAt}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{list.length === 0 && !loading}}">
+    <text>暂无项目</text>
+  </view>
+</view>

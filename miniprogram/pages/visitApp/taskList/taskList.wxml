@@ -1,0 +1,68 @@
+<view class="container">
+  <view class="tabs">
+    <view 
+      class="tab-item {{currentTab === index ? 'active' : ''}}" 
+      wx:for="{{tabs}}" 
+      wx:key="key"
+      data-index="{{index}}"
+      bindtap="changeTab"
+    >
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="task-list">
+    <view class="task-item" wx:for="{{taskList}}" wx:key="id">
+      <view class="task-header" bindtap="goToTask" data-id="{{item.id}}">
+        <view class="task-info">
+          <text class="task-no">{{item.taskNo}}</text>
+          <text class="task-status status-{{item.status}}">{{item.status == 0 ? '待接收' : item.status == 1 ? '已接收' : item.status == 2 ? '进行中' : '已完成'}}</text>
+        </view>
+        <text class="priority priority-{{item.priority}}">{{item.priority == 3 ? '高' : item.priority == 2 ? '中' : '低'}}</text>
+      </view>
+      
+      <view class="task-body" bindtap="goToTask" data-id="{{item.id}}">
+        <view class="debtor-row">
+          <text class="debtor-name">{{item.debtorName}}</text>
+          <text class="debtor-phone">{{item.debtorPhone}}</text>
+        </view>
+        <view class="address-row">
+          <text class="address">📍 {{item.fullAddress || item.address || '暂无地址'}}</text>
+        </view>
+        <view class="date-row">
+          <text class="plan-date">📅 计划日期: {{item.planDate || '未安排'}}</text>
+        </view>
+      </view>
+
+      <view class="task-actions">
+        <view class="action-btn call" bindtap="makeCall" data-phone="{{item.debtorPhone}}">
+          <text>📞 拨打电话</text>
+        </view>
+        <view class="action-btn map" bindtap="openMap" data-lat="{{item.latitude}}" data-lng="{{item.longitude}}" data-name="{{item.debtorName}}" data-address="{{item.fullAddress}}">
+          <text>🗺️ 导航</text>
+        </view>
+        <view class="action-btn accept" wx:if="{{item.status == 0}}" bindtap="acceptTask" data-id="{{item.id}}">
+          <text>接收任务</text>
+        </view>
+        <view class="action-btn start" wx:if="{{item.status == 1}}" bindtap="startTask" data-id="{{item.id}}">
+          <text>开始任务</text>
+        </view>
+        <view class="action-btn detail" wx:if="{{item.status >= 2}}" bindtap="goToTask" data-id="{{item.id}}">
+          <text>查看详情</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && taskList.length === 0}}">
+    <text>暂无任务</text>
+  </view>
+
+  <view class="no-more" wx:if="{{!hasMore && taskList.length > 0}}">
+    <text>没有更多了</text>
+  </view>
+</view>
